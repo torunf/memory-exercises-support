@@ -5,43 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Memory Exercises — Support</title>
 <style>
-  :root {
-    --bg: #f5f7fb; --card: #ffffff; --text: #1e293b; --muted: #64748b;
-    --accent: #4A90E2; --border: #e6eaf1;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0f141b; --card:#1a222d; --text:#e7edf5; --muted:#93a1b3; --accent:#5b9df0; --border:#26313f; }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.6;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-  header { text-align: center; padding: 28px 0 8px; }
-  .icon { width: 84px; height: 84px; border-radius: 20px; background: linear-gradient(135deg,#e0f2fe,#ffffff);
-          display:flex; align-items:center; justify-content:center; font-size:44px; margin:0 auto 16px;
-          box-shadow: 0 8px 24px rgba(74,144,226,.18); }
-  h1 { font-size: 28px; margin: 8px 0 4px; letter-spacing: -.3px; }
-  .tag { color: var(--muted); margin: 0; }
-  .langbar { text-align:center; margin: 18px 0 26px; }
-  .langbar button {
-    background: var(--card); color: var(--text); border: 1px solid var(--border);
-    border-radius: 999px; padding: 7px 16px; margin: 0 4px; font-size: 14px; cursor: pointer;
-  }
-  .langbar button[aria-pressed="true"] { background: var(--accent); color:#fff; border-color: var(--accent); }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 22px; margin: 16px 0;
-          box-shadow: 0 4px 18px rgba(0,0,0,.04); }
-  h2 { font-size: 19px; margin: 0 0 12px; }
-  .q { font-weight: 600; margin: 16px 0 4px; }
-  .q:first-child { margin-top: 0; }
-  a { color: var(--accent); }
-  .contact a { font-weight: 600; font-size: 18px; }
-  ul { padding-left: 20px; }
-  footer { text-align:center; color: var(--muted); font-size: 13px; margin-top: 32px; }
-  [data-lang] { display: none; }
-  [data-lang].active { display: block; }
-  .muted { color: var(--muted); font-size: 14px; }
+  :root { --bg:#f5f7fb; --card:#fff; --text:#1e293b; --muted:#64748b; --accent:#4A90E2; --border:#e6eaf1; }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#0f141b; --card:#1a222d; --text:#e7edf5; --muted:#93a1b3; --accent:#5b9df0; --border:#26313f; } }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap{ max-width:720px; margin:0 auto; padding:32px 20px 64px; }
+  header{ text-align:center; padding:24px 0 4px; }
+  .icon{ width:84px; height:84px; border-radius:20px; background:linear-gradient(135deg,#e0f2fe,#fff); display:flex; align-items:center; justify-content:center; font-size:44px; margin:0 auto 16px; box-shadow:0 8px 24px rgba(74,144,226,.18); }
+  h1{ font-size:28px; margin:8px 0 4px; letter-spacing:-.3px; }
+  .tag{ color:var(--muted); margin:0; }
+  .langbar{ text-align:center; margin:18px 0 26px; }
+  select{ font-size:15px; padding:8px 14px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); }
+  .card{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; margin:16px 0; box-shadow:0 4px 18px rgba(0,0,0,.04); }
+  h2{ font-size:19px; margin:0 0 12px; }
+  .q{ font-weight:600; margin:16px 0 4px; } .q:first-child{ margin-top:0; }
+  a{ color:var(--accent); }
+  .contact a{ font-weight:600; font-size:18px; }
+  footer{ text-align:center; color:var(--muted); font-size:13px; margin-top:32px; }
+  .muted{ color:var(--muted); font-size:14px; }
 </style>
 </head>
 <body>
@@ -49,101 +30,246 @@
   <header>
     <div class="icon">🧠</div>
     <h1>Memory Exercises</h1>
-    <p class="tag" data-lang="en">Support &amp; Help</p>
-    <p class="tag active" data-lang="tr">Destek &amp; Yardım</p>
+    <p class="tag" id="tag"></p>
   </header>
 
-  <div class="langbar">
-    <button data-set="en" aria-pressed="false">English</button>
-    <button data-set="tr" aria-pressed="true">Türkçe</button>
+  <div class="langbar"><select id="langsel" aria-label="Language"></select></div>
+
+  <div class="card"><p id="intro"></p></div>
+
+  <div class="card contact">
+    <h2 id="contactTitle"></h2>
+    <p id="contactBody"></p>
+    <p><a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>
+    <p class="muted" id="contactReply"></p>
   </div>
 
-  <!-- ENGLISH -->
-  <div data-lang="en">
-    <div class="card">
-      <p>Memory Exercises is a calm, friendly set of brain-training games — designed to keep the mind active, and especially welcoming for older adults and the people who care for them. It includes several memory games, a daily streak, light/dark themes, a gentle Caregiver Mode, and support for 13 languages.</p>
-    </div>
-
-    <div class="card contact">
-      <h2>Contact us</h2>
-      <p>Questions, feedback, or a problem? We're happy to help.</p>
-      <p><a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>
-      <p class="muted">We usually reply within a few days.</p>
-    </div>
-
-    <div class="card">
-      <h2>Frequently asked questions</h2>
-      <p class="q">How do I change the language?</p>
-      <p>Open <b>Settings</b> (gear icon) → <b>Language</b>, and pick from 13 languages.</p>
-      <p class="q">How do I switch between light and dark mode?</p>
-      <p>The app follows your device theme automatically. To override it, open <b>Settings → Appearance</b>.</p>
-      <p class="q">What is Caregiver Mode?</p>
-      <p>A gentler experience: slower pace, longer memorising times, smaller boards, and forgiving mistakes — a wrong tap simply restarts the round instead of ending the game. Turn it on in <b>Settings → Caregiver Mode</b>.</p>
-      <p class="q">Where can I see my progress?</p>
-      <p>Open <b>Settings → View Progress</b> to see sessions played and levels reached for each game. You can reset statistics from the same screen.</p>
-      <p class="q">Is my data private?</p>
-      <p>Yes. Everything is stored locally on your device. There are no accounts, no sign-in, and no personal data is collected or shared.</p>
-      <p class="q">Which languages are supported?</p>
-      <p>English, Türkçe, Deutsch, Français, Español, Italiano, Português, Nederlands, Русский, 日本語, 한국어, 简体中文, 繁體中文.</p>
-    </div>
-
-    <div class="card">
-      <h2>Note</h2>
-      <p class="muted">Memory Exercises is designed to keep the mind active and engaged. It is not a medical device, diagnosis, or treatment.</p>
-    </div>
+  <div class="card">
+    <h2 id="faqTitle"></h2>
+    <div id="faq"></div>
   </div>
 
-  <!-- TÜRKÇE -->
-  <div data-lang="tr" class="active">
-    <div class="card">
-      <p>Memory Exercises; zihni aktif tutmak için tasarlanmış, sakin ve dostça bir hafıza oyunları setidir — özellikle yaşlı bireyler ve onlara bakan kişiler için davetkârdır. Birden çok hafıza oyunu, günlük seri, açık/koyu tema, nazik bir Bakıcı Modu ve 13 dil desteği içerir.</p>
-    </div>
-
-    <div class="card contact">
-      <h2>Bize ulaşın</h2>
-      <p>Soru, geri bildirim veya bir sorun mu var? Yardımcı olmaktan memnuniyet duyarız.</p>
-      <p><a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>
-      <p class="muted">Genellikle birkaç gün içinde yanıtlıyoruz.</p>
-    </div>
-
-    <div class="card">
-      <h2>Sıkça sorulan sorular</h2>
-      <p class="q">Dili nasıl değiştiririm?</p>
-      <p><b>Ayarlar</b> (dişli simgesi) → <b>Dil</b> bölümünden 13 dil arasından seçebilirsiniz.</p>
-      <p class="q">Açık/koyu tema nasıl değişir?</p>
-      <p>Uygulama otomatik olarak cihazınızın temasını izler. Değiştirmek için <b>Ayarlar → Görünüm</b>'e girin.</p>
-      <p class="q">Bakıcı Modu nedir?</p>
-      <p>Daha nazik bir deneyim: yavaş tempo, daha uzun hatırlama süresi, daha küçük tahtalar ve hoşgörülü hatalar — yanlış dokunuş oyunu bitirmez, seviyeyi yeniden başlatır. <b>Ayarlar → Bakıcı Modu</b>'ndan açabilirsiniz.</p>
-      <p class="q">İlerlememi nereden görürüm?</p>
-      <p><b>Ayarlar → İlerlemeyi Gör</b>'den her oyun için oynanan oturumları ve ulaşılan seviyeleri görebilirsiniz. İstatistikleri aynı ekrandan sıfırlayabilirsiniz.</p>
-      <p class="q">Verilerim gizli mi?</p>
-      <p>Evet. Her şey cihazınızda yerel olarak saklanır. Hesap yok, giriş yok; hiçbir kişisel veri toplanmaz veya paylaşılmaz.</p>
-      <p class="q">Hangi diller destekleniyor?</p>
-      <p>Türkçe, English, Deutsch, Français, Español, Italiano, Português, Nederlands, Русский, 日本語, 한국어, 简体中文, 繁體中文.</p>
-    </div>
-
-    <div class="card">
-      <h2>Not</h2>
-      <p class="muted">Memory Exercises zihni aktif ve meşgul tutmak için tasarlanmıştır. Bir tıbbi cihaz, teşhis veya tedavi değildir.</p>
-    </div>
+  <div class="card">
+    <h2 id="noteTitle"></h2>
+    <p class="muted" id="noteBody"></p>
   </div>
 
   <footer>© 2026 Memory Exercises · <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></footer>
 </div>
 
 <script>
-  var buttons = document.querySelectorAll('.langbar button');
-  function setLang(l) {
-    document.querySelectorAll('[data-lang]').forEach(function(el){
-      el.classList.toggle('active', el.getAttribute('data-lang') === l);
-    });
-    buttons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-set') === l); });
-    document.documentElement.lang = l;
-  }
-  buttons.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-set')); }); });
-  // Default to Turkish unless the browser clearly prefers English
-  var pref = (navigator.language || 'tr').slice(0,2).toLowerCase();
-  setLang(pref === 'en' ? 'en' : 'tr');
+var LANGS = [
+  ["en","English"],["tr","Türkçe"],["de","Deutsch"],["fr","Français"],["es","Español"],
+  ["it","Italiano"],["pt","Português"],["nl","Nederlands"],["ru","Русский"],
+  ["ja","日本語"],["ko","한국어"],["zh-Hans","简体中文"],["zh-Hant","繁體中文"]
+];
+var LANGLIST = "English, Türkçe, Deutsch, Français, Español, Italiano, Português, Nederlands, Русский, 日本語, 한국어, 简体中文, 繁體中文";
+function faq(a){ return a.map(function(x){ return {q:x[0], a:x[1]}; }); }
+
+var C = {
+  en:{ tag:"Support & Help",
+    intro:"Memory Exercises is a calm, friendly set of brain-training games — designed to keep the mind active, and especially welcoming for older adults and the people who care for them. It includes several memory games, a daily streak, light/dark themes, a gentle Caregiver Mode, and support for 13 languages.",
+    contactTitle:"Contact us", contactBody:"Questions, feedback, or a problem? We're happy to help.", contactReply:"We usually reply within a few days.",
+    faqTitle:"Frequently asked questions",
+    faq:faq([["How do I change the language?","Open Settings (gear icon) → Language and pick from 13 languages."],
+      ["How do I switch between light and dark mode?","The app follows your device theme automatically. To override it, open Settings → Appearance."],
+      ["What is Caregiver Mode?","A gentler experience: slower pace, longer memorising times, smaller boards, and forgiving mistakes — a wrong tap simply restarts the round. Turn it on in Settings → Caregiver Mode."],
+      ["Where can I see my progress?","Open Settings → View Progress to see sessions played and levels reached for each game. You can reset statistics there."],
+      ["Is my data private?","Yes. Everything is stored locally on your device. There are no accounts and no personal data is collected or shared."],
+      ["Which languages are supported?",LANGLIST]]),
+    noteTitle:"Note", noteBody:"Memory Exercises is designed to keep the mind active and engaged. It is not a medical device, diagnosis, or treatment." },
+
+  tr:{ tag:"Destek & Yardım",
+    intro:"Memory Exercises; zihni aktif tutmak için tasarlanmış, sakin ve dostça bir hafıza oyunları setidir — özellikle yaşlı bireyler ve onlara bakan kişiler için davetkârdır. Birden çok hafıza oyunu, günlük seri, açık/koyu tema, nazik bir Bakıcı Modu ve 13 dil desteği içerir.",
+    contactTitle:"Bize ulaşın", contactBody:"Soru, geri bildirim veya bir sorun mu var? Yardımcı olmaktan memnuniyet duyarız.", contactReply:"Genellikle birkaç gün içinde yanıtlıyoruz.",
+    faqTitle:"Sıkça sorulan sorular",
+    faq:faq([["Dili nasıl değiştiririm?","Ayarlar (dişli simgesi) → Dil bölümünden 13 dil arasından seçebilirsiniz."],
+      ["Açık/koyu tema nasıl değişir?","Uygulama otomatik olarak cihazınızın temasını izler. Değiştirmek için Ayarlar → Görünüm'e girin."],
+      ["Bakıcı Modu nedir?","Daha nazik bir deneyim: yavaş tempo, uzun hatırlama süresi, küçük tahtalar ve hoşgörülü hatalar — yanlış dokunuş oyunu bitirmez, seviyeyi yeniden başlatır. Ayarlar → Bakıcı Modu'ndan açabilirsiniz."],
+      ["İlerlememi nereden görürüm?","Ayarlar → İlerlemeyi Gör'den her oyun için oturumları ve ulaşılan seviyeleri görebilirsiniz. İstatistikleri oradan sıfırlayabilirsiniz."],
+      ["Verilerim gizli mi?","Evet. Her şey cihazınızda yerel saklanır. Hesap yok; hiçbir kişisel veri toplanmaz veya paylaşılmaz."],
+      ["Hangi diller destekleniyor?",LANGLIST]]),
+    noteTitle:"Not", noteBody:"Memory Exercises zihni aktif ve meşgul tutmak için tasarlanmıştır. Bir tıbbi cihaz, teşhis veya tedavi değildir." },
+
+  de:{ tag:"Support & Hilfe",
+    intro:"Memory Exercises ist eine ruhige, freundliche Sammlung von Gehirntraining-Spielen — entwickelt, um den Geist aktiv zu halten, und besonders einladend für ältere Menschen und ihre Betreuer. Enthält mehrere Gedächtnisspiele, eine tägliche Serie, helle/dunkle Themes, einen sanften Betreuer-Modus und 13 Sprachen.",
+    contactTitle:"Kontakt", contactBody:"Fragen, Feedback oder ein Problem? Wir helfen gerne.", contactReply:"Wir antworten meist innerhalb weniger Tage.",
+    faqTitle:"Häufige Fragen",
+    faq:faq([["Wie ändere ich die Sprache?","Öffne Einstellungen (Zahnrad) → Sprache und wähle aus 13 Sprachen."],
+      ["Wie wechsle ich zwischen Hell- und Dunkelmodus?","Die App folgt automatisch dem Gerätethema. Zum Überschreiben: Einstellungen → Erscheinungsbild."],
+      ["Was ist der Betreuer-Modus?","Ein sanfteres Erlebnis: langsameres Tempo, längere Merkzeiten, kleinere Felder und nachsichtige Fehler — ein Fehler startet die Runde neu. Aktivierung: Einstellungen → Betreuer-Modus."],
+      ["Wo sehe ich meinen Fortschritt?","Einstellungen → Fortschritt ansehen zeigt Sitzungen und erreichte Level pro Spiel. Dort kannst du auch zurücksetzen."],
+      ["Sind meine Daten privat?","Ja. Alles wird lokal auf deinem Gerät gespeichert. Keine Konten, keine Erhebung persönlicher Daten."],
+      ["Welche Sprachen werden unterstützt?",LANGLIST]]),
+    noteTitle:"Hinweis", noteBody:"Memory Exercises soll den Geist aktiv halten. Es ist kein Medizinprodukt, keine Diagnose und keine Behandlung." },
+
+  fr:{ tag:"Assistance & Aide",
+    intro:"Memory Exercises est un ensemble calme et convivial de jeux d'entraînement cérébral — conçu pour garder l'esprit actif, et particulièrement accueillant pour les personnes âgées et leurs aidants. Comprend plusieurs jeux de mémoire, une série quotidienne, des thèmes clair/sombre, un doux Mode Aidant et 13 langues.",
+    contactTitle:"Nous contacter", contactBody:"Une question, un retour ou un problème ? Nous sommes là pour aider.", contactReply:"Nous répondons généralement sous quelques jours.",
+    faqTitle:"Questions fréquentes",
+    faq:faq([["Comment changer la langue ?","Ouvrez Paramètres (icône engrenage) → Langue et choisissez parmi 13 langues."],
+      ["Comment basculer entre mode clair et sombre ?","L'app suit automatiquement le thème de l'appareil. Pour le forcer : Paramètres → Apparence."],
+      ["Qu'est-ce que le Mode Aidant ?","Une expérience plus douce : rythme plus lent, temps de mémorisation plus longs, grilles plus petites et erreurs tolérées — une erreur relance la manche. Activation : Paramètres → Mode Aidant."],
+      ["Où voir ma progression ?","Paramètres → Voir la progression affiche les sessions et niveaux atteints par jeu. Vous pouvez y réinitialiser."],
+      ["Mes données sont-elles privées ?","Oui. Tout est stocké localement sur votre appareil. Aucun compte, aucune donnée personnelle collectée."],
+      ["Quelles langues sont prises en charge ?",LANGLIST]]),
+    noteTitle:"Remarque", noteBody:"Memory Exercises vise à garder l'esprit actif. Ce n'est pas un dispositif médical, un diagnostic ou un traitement." },
+
+  es:{ tag:"Soporte y ayuda",
+    intro:"Memory Exercises es un conjunto tranquilo y amable de juegos de entrenamiento mental — diseñado para mantener la mente activa, y especialmente acogedor para personas mayores y quienes las cuidan. Incluye varios juegos de memoria, una racha diaria, temas claro/oscuro, un suave Modo Cuidador y 13 idiomas.",
+    contactTitle:"Contáctanos", contactBody:"¿Preguntas, comentarios o un problema? Estamos encantados de ayudar.", contactReply:"Solemos responder en pocos días.",
+    faqTitle:"Preguntas frecuentes",
+    faq:faq([["¿Cómo cambio el idioma?","Abre Ajustes (icono de engranaje) → Idioma y elige entre 13 idiomas."],
+      ["¿Cómo cambio entre modo claro y oscuro?","La app sigue el tema del dispositivo automáticamente. Para forzarlo: Ajustes → Apariencia."],
+      ["¿Qué es el Modo Cuidador?","Una experiencia más suave: ritmo más lento, más tiempo para memorizar, tableros más pequeños y errores indulgentes — un fallo reinicia la ronda. Actívalo en Ajustes → Modo Cuidador."],
+      ["¿Dónde veo mi progreso?","Ajustes → Ver Progreso muestra las sesiones y niveles alcanzados por juego. Allí puedes reiniciar las estadísticas."],
+      ["¿Mis datos son privados?","Sí. Todo se guarda localmente en tu dispositivo. Sin cuentas y sin recopilar datos personales."],
+      ["¿Qué idiomas se admiten?",LANGLIST]]),
+    noteTitle:"Nota", noteBody:"Memory Exercises está diseñado para mantener la mente activa. No es un dispositivo médico, diagnóstico ni tratamiento." },
+
+  it:{ tag:"Supporto e aiuto",
+    intro:"Memory Exercises è una raccolta tranquilla e amichevole di giochi per allenare la mente — pensata per mantenere la mente attiva e particolarmente accogliente per gli anziani e chi se ne prende cura. Include vari giochi di memoria, una serie giornaliera, temi chiaro/scuro, una delicata Modalità Caregiver e 13 lingue.",
+    contactTitle:"Contattaci", contactBody:"Domande, feedback o un problema? Siamo felici di aiutare.", contactReply:"Di solito rispondiamo entro pochi giorni.",
+    faqTitle:"Domande frequenti",
+    faq:faq([["Come cambio la lingua?","Apri Impostazioni (icona ingranaggio) → Lingua e scegli tra 13 lingue."],
+      ["Come passo tra modalità chiara e scura?","L'app segue automaticamente il tema del dispositivo. Per forzarla: Impostazioni → Aspetto."],
+      ["Cos'è la Modalità Caregiver?","Un'esperienza più delicata: ritmo più lento, più tempo per memorizzare, tabelloni più piccoli ed errori perdonati — un errore fa ripartire il turno. Attivala in Impostazioni → Modalità Caregiver."],
+      ["Dove vedo i miei progressi?","Impostazioni → Vedi Progressi mostra sessioni e livelli raggiunti per gioco. Da lì puoi azzerare le statistiche."],
+      ["I miei dati sono privati?","Sì. Tutto è salvato localmente sul dispositivo. Nessun account e nessun dato personale raccolto."],
+      ["Quali lingue sono supportate?",LANGLIST]]),
+    noteTitle:"Nota", noteBody:"Memory Exercises è pensato per mantenere la mente attiva. Non è un dispositivo medico, una diagnosi o una cura." },
+
+  pt:{ tag:"Suporte e ajuda",
+    intro:"O Memory Exercises é um conjunto calmo e amigável de jogos de treino cerebral — feito para manter a mente ativa e especialmente acolhedor para idosos e quem cuida deles. Inclui vários jogos de memória, uma sequência diária, temas claro/escuro, um suave Modo Cuidador e 13 idiomas.",
+    contactTitle:"Fale conosco", contactBody:"Dúvidas, comentários ou um problema? Teremos prazer em ajudar.", contactReply:"Costumamos responder em poucos dias.",
+    faqTitle:"Perguntas frequentes",
+    faq:faq([["Como mudo o idioma?","Abra Ajustes (ícone de engrenagem) → Idioma e escolha entre 13 idiomas."],
+      ["Como alterno entre modo claro e escuro?","O app segue o tema do aparelho automaticamente. Para forçar: Ajustes → Aparência."],
+      ["O que é o Modo Cuidador?","Uma experiência mais suave: ritmo mais lento, mais tempo para memorizar, tabuleiros menores e erros tolerados — um erro reinicia a rodada. Ative em Ajustes → Modo Cuidador."],
+      ["Onde vejo meu progresso?","Ajustes → Ver Progresso mostra as sessões e níveis alcançados por jogo. Você pode redefinir as estatísticas ali."],
+      ["Meus dados são privados?","Sim. Tudo é salvo localmente no aparelho. Sem contas e sem coleta de dados pessoais."],
+      ["Quais idiomas são suportados?",LANGLIST]]),
+    noteTitle:"Nota", noteBody:"O Memory Exercises foi feito para manter a mente ativa. Não é um dispositivo médico, diagnóstico ou tratamento." },
+
+  nl:{ tag:"Ondersteuning & hulp",
+    intro:"Memory Exercises is een rustige, vriendelijke set breintrainingsspellen — gemaakt om de geest actief te houden en bijzonder uitnodigend voor ouderen en hun verzorgers. Bevat meerdere geheugenspellen, een dagelijkse reeks, licht/donker thema's, een zachte Verzorgersmodus en 13 talen.",
+    contactTitle:"Neem contact op", contactBody:"Vragen, feedback of een probleem? We helpen graag.", contactReply:"We reageren meestal binnen enkele dagen.",
+    faqTitle:"Veelgestelde vragen",
+    faq:faq([["Hoe verander ik de taal?","Open Instellingen (tandwiel) → Taal en kies uit 13 talen."],
+      ["Hoe wissel ik tussen licht en donker?","De app volgt automatisch het themavan je toestel. Forceren: Instellingen → Weergave."],
+      ["Wat is de Verzorgersmodus?","Een zachtere ervaring: rustiger tempo, langere onthoudtijd, kleinere borden en vergevingsgezinde fouten — een fout herstart de ronde. Aanzetten: Instellingen → Verzorgersmodus."],
+      ["Waar zie ik mijn voortgang?","Instellingen → Voortgang Bekijken toont gespeelde sessies en bereikte niveaus per spel. Daar kun je resetten."],
+      ["Zijn mijn gegevens privé?","Ja. Alles wordt lokaal op je toestel opgeslagen. Geen accounts en geen verzameling van persoonsgegevens."],
+      ["Welke talen worden ondersteund?",LANGLIST]]),
+    noteTitle:"Opmerking", noteBody:"Memory Exercises is bedoeld om de geest actief te houden. Het is geen medisch hulpmiddel, diagnose of behandeling." },
+
+  ru:{ tag:"Поддержка и помощь",
+    intro:"Memory Exercises — это спокойный, дружелюбный набор игр для тренировки ума, созданный, чтобы поддерживать ум активным, и особенно располагающий для пожилых людей и тех, кто о них заботится. Включает несколько игр на память, ежедневную серию, светлую/тёмную темы, мягкий Режим для ухаживающих и 13 языков.",
+    contactTitle:"Связаться с нами", contactBody:"Вопросы, отзывы или проблема? Мы рады помочь.", contactReply:"Обычно отвечаем в течение нескольких дней.",
+    faqTitle:"Частые вопросы",
+    faq:faq([["Как изменить язык?","Откройте Настройки (шестерёнка) → Язык и выберите из 13 языков."],
+      ["Как переключить светлую и тёмную тему?","Приложение автоматически следует теме устройства. Чтобы задать вручную: Настройки → Оформление."],
+      ["Что такое Режим для ухаживающих?","Более мягкий режим: медленнее темп, больше времени на запоминание, меньше поле и мягкие ошибки — ошибка перезапускает раунд. Включите в Настройки → Режим для ухаживающих."],
+      ["Где посмотреть прогресс?","Настройки → Посмотреть прогресс показывает сессии и достигнутые уровни по каждой игре. Там же можно сбросить статистику."],
+      ["Мои данные конфиденциальны?","Да. Всё хранится локально на устройстве. Нет аккаунтов и сбора персональных данных."],
+      ["Какие языки поддерживаются?",LANGLIST]]),
+    noteTitle:"Примечание", noteBody:"Memory Exercises создано, чтобы поддерживать ум активным. Это не медицинское изделие, не диагностика и не лечение." },
+
+  ja:{ tag:"サポート & ヘルプ",
+    intro:"Memory Exercisesは、あたまを元気に保つための、静かでやさしい脳トレゲーム集です。とくに高齢の方とそのご家族・介護をする方に向いています。複数の記憶ゲーム、毎日の連続記録、ライト/ダークテーマ、やさしい介護者モード、13言語対応。",
+    contactTitle:"お問い合わせ", contactBody:"ご質問・ご意見・不具合はお気軽にどうぞ。", contactReply:"通常、数日以内にお返事します。",
+    faqTitle:"よくある質問",
+    faq:faq([["言語を変えるには？","設定（歯車アイコン）→ 言語選択 から13言語の中から選べます。"],
+      ["ライト/ダークの切り替えは？","アプリは端末のテーマに自動で従います。変更するには 設定 → 表示 へ。"],
+      ["介護者モードとは？","よりやさしい体験です。ゆっくりペース、長めの記憶時間、小さめの盤面、やさしい判定 — 間違えてもレベルをやり直します。設定 → 介護者モード でオン。"],
+      ["記録はどこで見られますか？","設定 → 記録を見る で、ゲームごとのプレイ回数と到達レベルを確認できます。そこでリセットもできます。"],
+      ["データは非公開ですか？","はい。すべて端末内に保存されます。アカウント不要で、個人データは収集も共有もしません。"],
+      ["対応言語は？",LANGLIST]]),
+    noteTitle:"ご注意", noteBody:"Memory Exercisesはあたまを活発に保つためのアプリで、医療機器・診断・治療ではありません。" },
+
+  ko:{ tag:"지원 & 도움말",
+    intro:"Memory Exercises는 두뇌를 활발하게 유지하기 위한 차분하고 친근한 두뇌 훈련 게임 모음입니다. 특히 어르신과 그를 돌보는 분들에게 알맞습니다. 여러 기억 게임, 매일 연속 기록, 라이트/다크 테마, 부드러운 보호자 모드, 13개 언어를 지원합니다.",
+    contactTitle:"문의하기", contactBody:"질문, 피드백 또는 문제가 있으신가요? 기꺼이 도와드립니다.", contactReply:"보통 며칠 이내에 답변드립니다.",
+    faqTitle:"자주 묻는 질문",
+    faq:faq([["언어를 어떻게 바꾸나요?","설정(톱니바퀴) → 언어 선택 에서 13개 언어 중 선택하세요."],
+      ["라이트/다크 모드는 어떻게 바꾸나요?","앱은 기기 테마를 자동으로 따릅니다. 직접 지정하려면 설정 → 화면 으로 이동하세요."],
+      ["보호자 모드란?","더 부드러운 경험입니다: 느린 속도, 긴 기억 시간, 작은 판, 관대한 판정 — 틀려도 레벨을 다시 시작합니다. 설정 → 보호자 모드 에서 켜세요."],
+      ["진행 상황은 어디서 보나요?","설정 → 진행 상황 보기 에서 게임별 플레이 횟수와 도달 레벨을 볼 수 있고, 거기서 초기화할 수 있습니다."],
+      ["내 데이터는 비공개인가요?","네. 모든 것은 기기에 로컬로 저장됩니다. 계정이 없으며 개인정보를 수집하거나 공유하지 않습니다."],
+      ["어떤 언어를 지원하나요?",LANGLIST]]),
+    noteTitle:"참고", noteBody:"Memory Exercises는 두뇌를 활발히 유지하기 위한 앱이며 의료기기, 진단 또는 치료가 아닙니다." },
+
+  "zh-Hans":{ tag:"支持与帮助",
+    intro:"Memory Exercises 是一套安静、友好的大脑训练游戏，旨在让头脑保持活跃，尤其适合长者以及照顾他们的人。包含多款记忆游戏、每日连续记录、浅色/深色主题、温和的照护者模式，并支持 13 种语言。",
+    contactTitle:"联系我们", contactBody:"有问题、建议或遇到故障？我们很乐意帮忙。", contactReply:"我们通常在几天内回复。",
+    faqTitle:"常见问题",
+    faq:faq([["如何更改语言？","打开 设置（齿轮图标）→ 语言选择，从 13 种语言中选择。"],
+      ["如何切换浅色/深色模式？","应用会自动跟随设备主题。手动设置请前往 设置 → 外观。"],
+      ["什么是照护者模式？","更温和的体验：更慢节奏、更长记忆时间、更小棋盘、宽容判定 —— 答错只会重新开始本关。在 设置 → 照护者模式 中开启。"],
+      ["在哪里查看进度？","设置 → 查看进度 可查看每款游戏的游玩次数和达到的关卡，也可在此重置统计。"],
+      ["我的数据是否私密？","是的。所有数据都保存在您的设备本地。无需账号，不收集或分享个人数据。"],
+      ["支持哪些语言？",LANGLIST]]),
+    noteTitle:"说明", noteBody:"Memory Exercises 旨在让头脑保持活跃，并非医疗设备、诊断或治疗方法。" },
+
+  "zh-Hant":{ tag:"支援與說明",
+    intro:"Memory Exercises 是一套安靜、友善的大腦訓練遊戲，旨在讓頭腦保持活躍，尤其適合長者以及照顧他們的人。包含多款記憶遊戲、每日連續記錄、淺色/深色主題、溫和的照護者模式，並支援 13 種語言。",
+    contactTitle:"聯絡我們", contactBody:"有問題、建議或遇到問題？我們很樂意協助。", contactReply:"我們通常在幾天內回覆。",
+    faqTitle:"常見問題",
+    faq:faq([["如何更改語言？","開啟 設定（齒輪圖示）→ 語言選擇，從 13 種語言中選擇。"],
+      ["如何切換淺色/深色模式？","App 會自動跟隨裝置主題。手動設定請前往 設定 → 外觀。"],
+      ["什麼是照護者模式？","更溫和的體驗：更慢節奏、更長記憶時間、更小棋盤、寬容判定 —— 答錯只會重新開始本關。在 設定 → 照護者模式 中開啟。"],
+      ["在哪裡查看進度？","設定 → 查看進度 可查看每款遊戲的遊玩次數與達到的關卡，也可在此重置統計。"],
+      ["我的資料是否私密？","是的。所有資料都儲存在您的裝置本機。無需帳號，不收集或分享個人資料。"],
+      ["支援哪些語言？",LANGLIST]]),
+    noteTitle:"說明", noteBody:"Memory Exercises 旨在讓頭腦保持活躍，並非醫療器材、診斷或治療方法。" }
+};
+
+var ALIAS = { "en-us":"en", "pt-br":"pt", "es-es":"es", "es-419":"es", "es-mx":"es", "nl-nl":"nl",
+  "zh":"zh-Hans", "zh-cn":"zh-Hans", "zh-hans":"zh-Hans", "zh-tw":"zh-Hant", "zh-hk":"zh-Hant", "zh-hant":"zh-Hant" };
+
+function resolveLang(raw){
+  if(!raw) return null;
+  raw = raw.toLowerCase();
+  if(C[raw]) return raw;                 // exact (e.g. zh-Hans lower won't match; handled by alias)
+  if(ALIAS[raw]) return ALIAS[raw];
+  var base = raw.split('-')[0];
+  if(C[base]) return base;
+  if(ALIAS[base]) return ALIAS[base];
+  return null;
+}
+
+function render(lang){
+  var d = C[lang] || C.en;
+  document.getElementById('tag').textContent = d.tag;
+  document.getElementById('intro').textContent = d.intro;
+  document.getElementById('contactTitle').textContent = d.contactTitle;
+  document.getElementById('contactBody').textContent = d.contactBody;
+  document.getElementById('contactReply').textContent = d.contactReply;
+  document.getElementById('faqTitle').textContent = d.faqTitle;
+  document.getElementById('noteTitle').textContent = d.noteTitle;
+  document.getElementById('noteBody').textContent = d.noteBody;
+  var f = document.getElementById('faq'); f.innerHTML = '';
+  d.faq.forEach(function(item){
+    var q = document.createElement('p'); q.className='q'; q.textContent=item.q;
+    var a = document.createElement('p'); a.textContent=item.a;
+    f.appendChild(q); f.appendChild(a);
+  });
+  document.documentElement.lang = lang;
+  document.getElementById('langsel').value = lang;
+}
+
+// build selector
+var sel = document.getElementById('langsel');
+LANGS.forEach(function(l){ var o=document.createElement('option'); o.value=l[0]; o.textContent=l[1]; sel.appendChild(o); });
+sel.addEventListener('change', function(){
+  render(sel.value);
+  history.replaceState(null,'', '?lang=' + encodeURIComponent(sel.value));
+});
+
+// initial language: ?lang= → browser → en
+var params = new URLSearchParams(location.search);
+var initial = resolveLang(params.get('lang')) || resolveLang(navigator.language) || 'en';
+render(initial);
 </script>
 </body>
 </html>
