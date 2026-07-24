@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Memory Exercises — Keep your mind active</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#fff; --text:#1e293b; --muted:#64748b; --accent:#4A90E2; --border:#e6eaf1; }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#0f141b; --card:#1a222d; --text:#e7edf5; --muted:#93a1b3; --accent:#5b9df0; --border:#26313f; } }
+  *{ box-sizing:border-box; } body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap{ max-width:680px; margin:0 auto; padding:32px 20px 64px; }
+  header{ text-align:center; padding:36px 0 8px; }
+  .icon{ width:96px; height:96px; border-radius:24px; background:linear-gradient(135deg,#dbeafe,#ffffff); display:flex; align-items:center; justify-content:center; font-size:52px; margin:0 auto 20px; box-shadow:0 12px 32px rgba(74,144,226,.22); }
+  h1{ font-size:34px; margin:8px 0 6px; letter-spacing:-.4px; }
+  .tag{ color:var(--muted); font-size:17px; margin:0 0 4px; }
+  .langbar{ text-align:center; margin:16px 0 6px; }
+  select{ font-size:15px; padding:8px 14px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); }
+  .hero{ background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px 24px; margin:24px 0 28px; text-align:center; box-shadow:0 4px 18px rgba(0,0,0,.04); }
+  .hero p{ font-size:17px; line-height:1.7; max-width:540px; margin:0 auto; }
+  .features{ display:flex; flex-wrap:wrap; gap:14px; margin:0 0 20px; }
+  .feat{ flex:1 1 44%; min-width:160px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 4px 18px rgba(0,0,0,.04); }
+  .feat .icon{ width:44px; height:44px; border-radius:12px; font-size:24px; display:flex; align-items:center; justify-content:center; margin:0 0 10px; box-shadow:none; }
+  .feat h3{ font-size:16px; margin:0 0 4px; }
+  .feat p{ font-size:14px; color:var(--muted); margin:0; line-height:1.5; }
+  .badge{ background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 18px; margin:20px 0; text-align:center; font-size:15px; }
+  .badge a{ font-weight:600; }
+  a{ color:var(--accent); text-decoration:none; } a:hover{ text-decoration:underline; }
+  footer{ text-align:center; color:var(--muted); font-size:13px; margin-top:28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="icon">🧠</div>
+    <h1 id="title">Memory Exercises</h1>
+    <p class="tag" id="tag"></p>
+  </header>
+  <div class="langbar"><select id="langsel" aria-label="Language"></select></div>
+
+  <div class="hero"><p id="hero"></p></div>
+  <div class="features" id="features"></div>
+  <div class="badge"><span id="download"></span> · <a href="https://apps.apple.com/app/id1449871843" id="appstore">App Store</a></div>
+  <footer>© 2026 Memory Exercises · <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></footer>
+</div>
+
+<script>
+var LANGS=[["en","English"],["tr","Türkçe"],["de","Deutsch"],["fr","Français"],["es","Español"],["it","Italiano"],["pt","Português"],["nl","Nederlands"],["ru","Русский"],["ja","日本語"],["ko","한국어"],["zh-Hans","简体中文"],["zh-Hant","繁體中文"]];
+var ALIAS={"en-us":"en","pt-br":"pt","es-es":"es","es-419":"es","es-mx":"es","nl-nl":"nl","zh":"zh-Hans","zh-cn":"zh-Hans","zh-hans":"zh-Hans","zh-tw":"zh-Hant","zh-hk":"zh-Hant","zh-hant":"zh-Hant"};
+
+var GAMES=[["🧩","sequenceGameTitle","sequenceGameDesc"],["🎨","colorGameTitle","colorGameDesc"],["🃏","matchGameTitle","matchGameDesc"],["🔍","whatsMissingTitle","whatsMissingDesc"]];
+
+var C={
+  en:{ tag:"Keep your mind active, every day.",
+    hero:"A calm, friendly set of brain-training games. Designed to be welcoming for older adults and the people who care for them — no pressure, no timers in the gentle path, just play.",
+    sequenceGameTitle:"Sequence", sequenceGameDesc:"Watch the pattern, then tap it back in order.",
+    colorGameTitle:"Color Game", colorGameDesc:"Does the color match the word? A quick focus challenge.",
+    matchGameTitle:"Card Match", matchGameDesc:"Flip cards to find the matching pairs.",
+    whatsMissingTitle:"What's Missing?", whatsMissingDesc:"Memorise the objects, then spot the one that disappeared.",
+    download:"Free on the App Store" },
+
+  tr:{ tag:"Zihninizi her gün aktif tutun.",
+    hero:"Sakin ve dostça bir hafıza oyunları seti. Yaşlı bireyler ve onlara bakan kişiler için özel olarak tasarlandı — baskı yok, nazik yolda sayaç yok, sadece oyun.",
+    sequenceGameTitle:"Sıralama", sequenceGameDesc:"Izgarada yanan deseni izleyip aynı sırayla tekrarlayın.",
+    colorGameTitle:"Renk Oyunu", colorGameDesc:"Kutu rengi yazıyla aynı mı? Hızlı bir odaklanma testi.",
+    matchGameTitle:"Kart Eşleştirme", matchGameDesc:"Kartları çevirin, eşleşen çiftleri bulun.",
+    whatsMissingTitle:"Ne Eksik?", whatsMissingDesc:"Nesneleri hatırlayın, kaybolanı bulun.",
+    download:"App Store'da ücretsiz" },
+
+  de:{ tag:"Halte deinen Geist täglich aktiv.",
+    hero:"Eine ruhige, freundliche Sammlung von Gehirntrainingsspielen. Entwickelt, um ältere Menschen und ihre Betreuer willkommen zu heißen — kein Druck, keine Stoppuhr im sanften Modus, einfach spielen.",
+    sequenceGameTitle:"Sequenz", sequenceGameDesc:"Muster beobachten und in der richtigen Reihenfolge antippen.",
+    colorGameTitle:"Farben", colorGameDesc:"Passt die Farbe zum Wort? Ein schneller Fokustest.",
+    matchGameTitle:"Kartenpaare", matchGameDesc:"Karten umdrehen und die Paare finden.",
+    whatsMissingTitle:"Was fehlt?", whatsMissingDesc:"Objekte merken, dann das verschwundene erkennen.",
+    download:"Kostenlos im App Store" },
+
+  fr:{ tag:"Gardez votre esprit actif, chaque jour.",
+    hero:"Un ensemble calme et convivial de jeux d'entraînement cérébral. Conçu pour être accueillant pour les personnes âgées et ceux qui prennent soin d'elles — sans pression, sans chronomètre dans le parcours doux, jouez simplement.",
+    sequenceGameTitle:"Séquence", sequenceGameDesc:"Observez le motif et reproduisez-le dans l'ordre.",
+    colorGameTitle:"Couleurs", sequenceGameDesc:"La couleur correspond-elle au mot ?",
+    matchGameTitle:"Paires", matchGameDesc:"Retournez les cartes pour trouver les paires.",
+    whatsMissingTitle:"Que manque-t-il ?", whatsMissingDesc:"Mémorisez les objets, puis trouvez celui qui a disparu.",
+    download:"Gratuit sur l'App Store" },
+
+  es:{ tag:"Mantén tu mente activa cada día.",
+    hero:"Un conjunto tranquilo y amable de juegos de entrenamiento mental. Diseñado para ser acogedor para personas mayores y quienes las cuidan — sin presión, sin cronómetro en el camino suave, solo juega.",
+    sequenceGameTitle:"Secuencia", sequenceGameDesc:"Observa el patrón y repítelo en orden.",
+    colorGameTitle:"Colores", colorGameDesc:"¿Coincide el color con la palabra?",
+    matchGameTitle:"Parejas", matchGameDesc:"Voltea las cartas para encontrar las parejas.",
+    whatsMissingTitle:"¿Qué falta?", whatsMissingDesc:"Memoriza los objetos y descubre cuál desapareció.",
+    download:"Gratis en la App Store" },
+
+  it:{ tag:"Mantieni la mente attiva ogni giorno.",
+    hero:"Una raccolta tranquilla e amichevole di giochi per allenare la mente. Pensata per essere accogliente per gli anziani e chi se ne prende cura — nessuna pressione, nessun timer nel percorso dolce, solo gioco.",
+    sequenceGameTitle:"Sequenza", sequenceGameDesc:"Guarda lo schema e riproducilo nell'ordine giusto.",
+    colorGameTitle:"Colori", colorGameDesc:"Il colore corrisponde alla parola?",
+    matchGameTitle:"Abbina le Carte", matchGameDesc:"Gira le carte e trova le coppie.",
+    whatsMissingTitle:"Cosa manca?", whatsMissingDesc:"Memorizza gli oggetti e scopri quale è sparito.",
+    download:"Gratis sull'App Store" },
+
+  pt:{ tag:"Mantenha sua mente ativa todos os dias.",
+    hero:"Um conjunto calmo e amigável de jogos de treino cerebral. Feito para ser acolhedor para idosos e quem cuida deles — sem pressão, sem cronômetro no caminho suave, apenas jogue.",
+    sequenceGameTitle:"Sequência", sequenceGameDesc:"Observe o padrão e repita na ordem certa.",
+    colorGameTitle:"Cores", colorGameDesc:"A cor coincide com a palavra?",
+    matchGameTitle:"Pares", matchGameDesc:"Vire as cartas e encontre os pares.",
+    whatsMissingTitle:"O que falta?", whatsMissingDesc:"Memorize os objetos e descubra qual sumiu.",
+    download:"Grátis na App Store" },
+
+  nl:{ tag:"Houd je geest elke dag actief.",
+    hero:"Een rustige, vriendelijke set breintrainingsspellen. Gemaakt om uitnodigend te zijn voor ouderen en hun verzorgers — geen druk, geen timer in het zachte pad, gewoon spelen.",
+    sequenceGameTitle:"Volgorde", sequenceGameDesc:"Bekijk het patroon en tik het in de goede volgorde terug.",
+    colorGameTitle:"Kleuren", colorGameDesc:"Komt de kleur overeen met het woord?",
+    matchGameTitle:"Kaartparen", matchGameDesc:"Draai kaarten om en vind de paren.",
+    whatsMissingTitle:"Wat ontbreekt?", whatsMissingDesc:"Onthoud de voorwerpen en ontdek welke verdween.",
+    download:"Gratis in de App Store" },
+
+  ru:{ tag:"Держите ум активным каждый день.",
+    hero:"Спокойный и дружелюбный набор игр для тренировки ума. Создан, чтобы быть располагающим для пожилых людей и тех, кто о них заботится — без давления, без таймера в мягком режиме, просто играйте.",
+    sequenceGameTitle:"Последовательность", sequenceGameDesc:"Запомните узор и повторите в том же порядке.",
+    colorGameTitle:"Цвета", colorGameDesc:"Совпадает ли цвет со словом?",
+    matchGameTitle:"Найди пару", matchGameDesc:"Переворачивайте карточки и находите пары.",
+    whatsMissingTitle:"Что пропало?", whatsMissingDesc:"Запомните предметы и определите, какой исчез.",
+    download:"Бесплатно в App Store" },
+
+  ja:{ tag:"毎日、あたまを元気に。",
+    hero:"静かでやさしい脳トレゲーム集。高齢の方や、そのご家族・介護をする方にやさしく寄り添います。やさしい道では時間のプレッシャーもなく、ただ楽しめます。",
+    sequenceGameTitle:"順番", sequenceGameDesc:"光る順番を覚えて、同じ順にタップ。",
+    colorGameTitle:"色", colorGameDesc:"枠の色と文字は同じ？瞬発力チェック。",
+    matchGameTitle:"神経衰弱", matchGameDesc:"カードをめくってペアを見つけよう。",
+    whatsMissingTitle:"何が消えた?", whatsMissingDesc:"絵を覚えて、消えたものを当てよう。",
+    download:"App Storeで無料" },
+
+  ko:{ tag:"매일 두뇌를 활발하게.",
+    hero:"차분하고 친근한 두뇌 훈련 게임 모음입니다. 어르신과 그를 돌보는 분들이 편하게 즐기실 수 있도록 만들었습니다. 부드러운 길에서는 시간 압박도, 부담도 없이 그냥 즐기세요.",
+    sequenceGameTitle:"순서", sequenceGameDesc:"반짝이는 순서를 보고 같은 순서로 누르세요.",
+    colorGameTitle:"색깔", colorGameDesc:"상자 색이 글자와 같나요?",
+    matchGameTitle:"짝맞추기", matchGameDesc:"카드를 뒤집어 짝을 찾으세요.",
+    whatsMissingTitle:"무엇이 사라졌을까?", whatsMissingDesc:"그림을 기억하고 사라진 것을 찾으세요.",
+    download:"App Store 무료" },
+
+  "zh-Hans":{ tag:"每天，让头脑保持活跃。",
+    hero:"一套安静、友好的大脑训练游戏。为长者和照顾他们的人精心打造——舒缓模式下没有计时器、没有压力，轻松享受。",
+    sequenceGameTitle:"顺序", sequenceGameDesc:"记住闪烁的顺序，然后重复。",
+    colorGameTitle:"颜色", colorGameDesc:"方块颜色和文字一致吗？",
+    matchGameTitle:"翻牌配对", matchGameDesc:"翻开卡片，找到成对的图案。",
+    whatsMissingTitle:"少了什么?", whatsMissingDesc:"记住图案，找出消失的那个。",
+    download:"App Store 免费下载" },
+
+  "zh-Hant":{ tag:"每天，讓頭腦保持活躍。",
+    hero:"一套安靜、友善的大腦訓練遊戲。為長者和照顧他們的人精心打造——舒緩模式下沒有計時器、沒有壓力，輕鬆享受。",
+    sequenceGameTitle:"順序", sequenceGameDesc:"記住閃爍的順序，然後重複。",
+    colorGameTitle:"顏色", colorGameDesc:"方塊顏色和文字一致嗎？",
+    matchGameTitle:"翻牌配對", matchGameDesc:"翻開卡片，找到成對的圖案。",
+    whatsMissingTitle:"少了什麼?", whatsMissingDesc:"記住圖案，找出消失的那個。",
+    download:"App Store 免費下載" }
+};
+
+function resolveLang(raw){
+  if(!raw) return null; raw=raw.toLowerCase();
+  if(C[raw]) return raw; if(ALIAS[raw]) return ALIAS[raw];
+  var base=raw.split('-')[0]; if(C[base]) return base; if(ALIAS[base]) return ALIAS[base];
+  return null;
+}
+
+function render(lang){
+  var d=C[lang]||C.en;
+  document.getElementById('title').textContent='Memory Exercises';
+  document.getElementById('tag').textContent=d.tag;
+  document.getElementById('hero').textContent=d.hero;
+  var f=document.getElementById('features'); f.innerHTML='';
+  GAMES.forEach(function(g){
+    var div=document.createElement('div'); div.className='feat';
+    div.innerHTML='<div class="icon">'+g[0]+'</div><h3>'+d[g[1]]+'</h3><p>'+d[g[2]]+'</p>';
+    f.appendChild(div);
+  });
+  document.getElementById('download').textContent=d.download;
+  document.documentElement.lang=lang;
+  document.getElementById('langsel').value=lang;
+}
+
+var sel=document.getElementById('langsel');
+LANGS.forEach(function(l){ var o=document.createElement('option');o.value=l[0];o.textContent=l[1];sel.appendChild(o); });
+sel.addEventListener('change',function(){ render(sel.value); history.replaceState(null,'','?lang='+encodeURIComponent(sel.value)); });
+var params=new URLSearchParams(location.search);
+render(resolveLang(params.get('lang'))||resolveLang(navigator.language)||'en');
+</script>
+</body>
+</html>

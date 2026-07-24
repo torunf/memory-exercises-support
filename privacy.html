@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Memory Exercises — Privacy Policy</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#fff; --text:#1e293b; --muted:#64748b; --accent:#4A90E2; --border:#e6eaf1; }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#0f141b; --card:#1a222d; --text:#e7edf5; --muted:#93a1b3; --accent:#5b9df0; --border:#26313f; } }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap{ max-width:720px; margin:0 auto; padding:32px 20px 64px; }
+  header{ text-align:center; padding:24px 0 4px; }
+  .icon{ width:84px; height:84px; border-radius:20px; background:linear-gradient(135deg,#e0f2fe,#fff); display:flex; align-items:center; justify-content:center; font-size:44px; margin:0 auto 16px; box-shadow:0 8px 24px rgba(74,144,226,.18); }
+  h1{ font-size:28px; margin:8px 0 4px; letter-spacing:-.3px; }
+  .tag{ color:var(--muted); margin:0; }
+  .langbar{ text-align:center; margin:18px 0 26px; }
+  select{ font-size:15px; padding:8px 14px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); }
+  .card{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; margin:16px 0; box-shadow:0 4px 18px rgba(0,0,0,.04); }
+  h2{ font-size:19px; margin:0 0 12px; }
+  a{ color:var(--accent); }
+  footer{ text-align:center; color:var(--muted); font-size:13px; margin-top:32px; }
+  .muted{ color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="icon">🔒</div>
+    <h1>Memory Exercises</h1>
+    <p class="tag" id="tag"></p>
+  </header>
+  <div class="langbar"><select id="langsel" aria-label="Language"></select></div>
+  <div class="card"><div id="content"></div></div>
+  <footer>© 2026 Memory Exercises · <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></footer>
+</div>
+<script>
+var LANGS=[["en","English"],["tr","Türkçe"],["de","Deutsch"],["fr","Français"],["es","Español"],["it","Italiano"],["pt","Português"],["nl","Nederlands"],["ru","Русский"],["ja","日本語"],["ko","한국어"],["zh-Hans","简体中文"],["zh-Hant","繁體中文"]];
+var ALIAS={"en-us":"en","pt-br":"pt","es-es":"es","es-419":"es","es-mx":"es","nl-nl":"nl","zh":"zh-Hans","zh-cn":"zh-Hans","zh-hans":"zh-Hans","zh-tw":"zh-Hant","zh-hk":"zh-Hant","zh-hant":"zh-Hant"};
+
+var C={
+  en:{ tag:"Privacy Policy",
+    body:'<p>Memory Exercises does <b>not</b> collect, store, or share any personal data.</p>'
+    +'<p>All game progress, streak counts, best levels, language and theme preferences are stored <b>locally on your device</b> using standard app storage (AsyncStorage). No data is sent to any server. The app does not require an account or sign-in.</p>'
+    +'<p>The app does not use third-party analytics, advertising SDKs, or tracking technologies. No advertising identifiers or device identifiers are accessed or transmitted.</p>'
+    +'<p>If you contact us via email, we will use your email address solely to respond to your inquiry and will not share it with anyone.</p>'
+    +'<p class="muted">Last updated: July 2026 · Contact: <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' },
+
+  tr:{ tag:"Gizlilik Politikası",
+    body:'<p>Memory Exercises hiçbir kişisel veriyi <b>toplamaz</b>, saklamaz veya paylaşmaz.</p>'
+    +'<p>Tüm oyun ilerlemesi, seri sayıları, en iyi seviyeler, dil ve tema tercihleri standart uygulama depolaması (AsyncStorage) kullanılarak <b>cihazınızda yerel olarak</b> saklanır. Hiçbir sunucuya veri gönderilmez. Uygulama, hesap veya giriş gerektirmez.</p>'
+    +'<p>Uygulama üçüncü taraf analitik, reklam SDK\'ları veya izleme teknolojileri kullanmaz. Hiçbir reklam tanımlayıcısı veya cihaz tanımlayıcısına erişilmez veya iletilmez.</p>'
+    +'<p>Bize e-posta ile ulaşırsanız, e-posta adresinizi yalnızca talebinizi yanıtlamak için kullanır ve kimseyle paylaşmayız.</p>'
+    +'<p class="muted">Son güncelleme: Temmuz 2026 · İletişim: <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' },
+
+  de:{ tag:"Datenschutzerklärung",
+    body:'<p>Memory Exercises <b>erfasst, speichert und teilt keine</b> personenbezogenen Daten.</p>'
+    +'<p>Alle Spielfortschritte, Serienzähler, Bestwerte, Sprach- und Designeinstellungen werden <b>lokal auf deinem Gerät</b> in der Standard-App-Speicherung (AsyncStorage) gespeichert. Es werden keine Daten an einen Server gesendet. Die App benötigt kein Konto oder Login.</p>'
+    +'<p>Die App verwendet keine Analyse-, Werbe- oder Tracking-Technologien von Drittanbietern. Es werden keine Werbe- oder Gerätekennungen abgerufen oder übertragen.</p>'
+    +'<p>Wenn du uns per E-Mail kontaktierst, verwenden wir deine E-Mail-Adresse ausschließlich zur Beantwortung deiner Anfrage und geben sie nicht an Dritte weiter.</p>'
+    +'<p class="muted">Stand: Juli 2026 · Kontakt: <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' },
+
+  fr:{ tag:"Politique de confidentialité",
+    body:'<p>Memory Exercises <b>ne collecte, ne stocke et ne partage aucune</b> donnée personnelle.</p>'
+    +'<p>Toute la progression du jeu, les séries, les meilleurs niveaux, les préférences de langue et de thème sont stockés <b>localement sur votre appareil</b> via le stockage standard de l\'application (AsyncStorage). Aucune donnée n\'est envoyée à un serveur. L\'application ne nécessite ni compte ni connexion.</p>'
+    +'<p>L\'application n\'utilise aucun outil d\'analyse, SDK publicitaire ou technologie de suivi tiers. Aucun identifiant publicitaire ou d\'appareil n\'est consulté ni transmis.</p>'
+    +'<p>Si vous nous contactez par e-mail, nous utiliserons votre adresse uniquement pour répondre à votre demande et ne la partagerons avec personne.</p>'
+    +'<p class="muted">Dernière mise à jour : juillet 2026 · Contact : <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' },
+
+  es:{ tag:"Política de privacidad",
+    body:'<p>Memory Exercises <b>no</b> recopila, almacena ni comparte ningún dato personal.</p>'
+    +'<p>Todo el progreso del juego, rachas, mejores niveles, idioma y preferencias de tema se almacenan <b>localmente en tu dispositivo</b> usando el almacenamiento estándar de la app (AsyncStorage). No se envían datos a ningún servidor. La app no requiere cuenta ni inicio de sesión.</p>'
+    +'<p>La app no utiliza análisis de terceros, SDKs de publicidad ni tecnologías de seguimiento. No se accede ni se transmite ningún identificador publicitario o de dispositivo.</p>'
+    +'<p>Si nos contactas por correo electrónico, utilizaremos tu dirección solo para responder a tu consulta y no la compartiremos con nadie.</p>'
+    +'<p class="muted">Última actualización: julio de 2026 · Contacto: <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' },
+
+  it:{ tag:"Informativa sulla privacy",
+    body:'<p>Memory Exercises <b>non</b> raccoglie, memorizza né condivide alcun dato personale.</p>'
+    +'<p>Tutti i progressi di gioco, serie, livelli migliori, lingua e preferenze tema sono salvati <b>localmente sul tuo dispositivo</b> tramite la memoria standard dell\'app (AsyncStorage). Nessun dato viene inviato a un server. L\'app non richiede account o accesso.</p>'
+    +'<p>L\'app non usa strumenti di analisi di terze parti, SDK pubblicitari o tecnologie di tracciamento. Nessun identificatore pubblicitario o del dispositivo viene letto o trasmesso.</p>'
+    +'<p>Se ci contatti via email, useremo il tuo indirizzo solo per rispondere alla tua richiesta e non lo condivideremo con nessuno.</p>'
+    +'<p class="muted">Ultimo aggiornamento: luglio 2026 · Contatto: <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' },
+
+  pt:{ tag:"Política de Privacidade",
+    body:'<p>O Memory Exercises <b>não</b> coleta, armazena ou compartilha nenhum dado pessoal.</p>'
+    +'<p>Todo o progresso do jogo, sequências, melhores níveis, idioma e preferências de tema são armazenados <b>localmente no seu dispositivo</b> usando o armazenamento padrão do app (AsyncStorage). Nenhum dado é enviado a qualquer servidor. O app não requer conta ou login.</p>'
+    +'<p>O app não utiliza análises de terceiros, SDKs de publicidade ou tecnologias de rastreamento. Nenhum identificador de publicidade ou dispositivo é acessado ou transmitido.</p>'
+    +'<p>Se você nos contatar por e-mail, usaremos seu endereço apenas para responder à sua solicitação e não o compartilharemos com ninguém.</p>'
+    +'<p class="muted">Última atualização: julho de 2026 · Contato: <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' },
+
+  nl:{ tag:"Privacybeleid",
+    body:'<p>Memory Exercises <b>verzamelt, bewaart of deelt geen</b> persoonlijke gegevens.</p>'
+    +'<p>Alle spelvoortgang, reeksen, beste niveaus, taal- en themavoorkeuren worden <b>lokaal op je toestel</b> opgeslagen via de standaard app-opslag (AsyncStorage). Er worden geen gegevens naar een server gestuurd. De app vereist geen account of aanmelding.</p>'
+    +'<p>De app gebruikt geen analyse-, advertentie- of trackingtechnologieën van derden. Er worden geen advertentie- of apparaatidentificaties benaderd of verzonden.</p>'
+    +'<p>Als je ons per e-mail contacteert, gebruiken we je e-mailadres uitsluitend om je vraag te beantwoorden en delen we het met niemand.</p>'
+    +'<p class="muted">Laatst bijgewerkt: juli 2026 · Contact: <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' },
+
+  ru:{ tag:"Политика конфиденциальности",
+    body:'<p>Memory Exercises <b>не</b> собирает, не хранит и не передаёт никакие личные данные.</p>'
+    +'<p>Весь игровой прогресс, серии, лучшие уровни, языковые и тематические настройки хранятся <b>локально на вашем устройстве</b> с использованием стандартного хранилища приложения (AsyncStorage). Никакие данные не отправляются на сервер. Приложение не требует учётной записи или входа.</p>'
+    +'<p>Приложение не использует сторонние средства аналитики, рекламные SDK или технологии отслеживания. Никакие рекламные или идентификационные данные устройства не считываются и не передаются.</p>'
+    +'<p>Если вы свяжетесь с нами по электронной почте, мы используем ваш адрес только для ответа на ваш запрос и не будем передавать его третьим лицам.</p>'
+    +'<p class="muted">Последнее обновление: июль 2026 · Контакты: <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' },
+
+  ja:{ tag:"プライバシーポリシー",
+    body:'<p>Memory Exercisesは個人データを<b>収集、保存、共有しません。</b></p>'
+    +'<p>すべてのゲームの進行状況、連続記録、最高レベル、言語やテーマの設定は、標準のアプリストレージ（AsyncStorage）を使用して<b>お使いの端末にローカルで</b>保存されます。データがサーバーに送信されることはありません。アカウントやログインは不要です。</p>'
+    +'<p>このアプリはサードパーティの分析、広告SDK、追跡技術を使用していません。広告識別子やデバイス識別子へのアクセスや送信はありません。</p>'
+    +'<p>メールでお問い合わせいただいた場合、そのメールアドレスはお問い合わせへの返信にのみ使用し、第三者と共有することはありません。</p>'
+    +'<p class="muted">最終更新：2026年7月 · お問い合わせ：<a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' },
+
+  ko:{ tag:"개인정보 처리방침",
+    body:'<p>Memory Exercises는 개인 데이터를 <b>수집, 저장 또는 공유하지 않습니다.</b></p>'
+    +'<p>모든 게임 진행 상황, 연속 기록, 최고 레벨, 언어 및 테마 설정은 표준 앱 저장소(AsyncStorage)를 사용하여 <b>기기에 로컬로</b> 저장됩니다. 서버로 데이터가 전송되지 않습니다. 계정이나 로그인이 필요하지 않습니다.</p>'
+    +'<p>이 앱은 제3자 분석, 광고 SDK 또는 추적 기술을 사용하지 않습니다. 광고 식별자나 기기 식별자에 접근하거나 전송하지 않습니다.</p>'
+    +'<p>이메일로 문의하시면 해당 이메일 주소는 문의에 대한 답변에만 사용되며 누구와도 공유하지 않습니다.</p>'
+    +'<p class="muted">최종 업데이트: 2026년 7월 · 문의: <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' },
+
+  "zh-Hans":{ tag:"隐私政策",
+    body:'<p>Memory Exercises <b>不</b>收集、存储或分享任何个人数据。</p>'
+    +'<p>所有游戏进度、连续天数、最佳关卡、语言和主题偏好都通过标准应用存储（AsyncStorage）<b>本地保存在您的设备上</b>。不会向任何服务器发送数据。该应用不需要账户或登录。</p>'
+    +'<p>该应用不使用第三方分析、广告 SDK 或跟踪技术。不会访问或传输任何广告标识符或设备标识符。</p>'
+    +'<p>如果您通过电子邮件联系我们，我们仅使用您的电子邮件地址回复您的咨询，不会与任何人分享。</p>'
+    +'<p class="muted">最后更新：2026年7月 · 联系方式：<a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' },
+
+  "zh-Hant":{ tag:"隱私權政策",
+    body:'<p>Memory Exercises <b>不</b>收集、儲存或分享任何個人資料。</p>'
+    +'<p>所有遊戲進度、連續天數、最佳關卡、語言與主題偏好皆透過標準 App 儲存空間（AsyncStorage）<b>本機儲存於您的裝置上</b>。不會向任何伺服器傳送資料。本 App 不需帳戶或登入。</p>'
+    +'<p>本 App 不使用第三方分析、廣告 SDK 或追蹤技術。不會存取或傳輸任何廣告識別碼或裝置識別碼。</p>'
+    +'<p>若您透過電子郵件與我們聯絡，我們僅使用您的電子郵件地址回覆您的查詢，不會與任何人分享。</p>'
+    +'<p class="muted">最後更新：2026年7月 · 聯絡方式：<a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>' }
+};
+
+function resolveLang(raw){
+  if(!raw) return null; raw=raw.toLowerCase();
+  if(C[raw]) return raw; if(ALIAS[raw]) return ALIAS[raw];
+  var base=raw.split('-')[0]; if(C[base]) return base; if(ALIAS[base]) return ALIAS[base];
+  return null;
+}
+function render(lang){
+  var d=C[lang]||C.en;
+  document.getElementById('tag').textContent=d.tag;
+  document.getElementById('content').innerHTML=d.body;
+  document.documentElement.lang=lang;
+  document.getElementById('langsel').value=lang;
+}
+var sel=document.getElementById('langsel');
+LANGS.forEach(function(l){ var o=document.createElement('option');o.value=l[0];o.textContent=l[1];sel.appendChild(o); });
+sel.addEventListener('change',function(){ render(sel.value); history.replaceState(null,'','?lang='+encodeURIComponent(sel.value)); });
+var params=new URLSearchParams(location.search);
+render(resolveLang(params.get('lang'))||resolveLang(navigator.language)||'en');
+</script>
+</body>
+</html>
