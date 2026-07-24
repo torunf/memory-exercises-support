@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Memory Exercises — Support</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+    --accent: #4A90E2; --border: #e6eaf1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f141b; --card:#1a222d; --text:#e7edf5; --muted:#93a1b3; --accent:#5b9df0; --border:#26313f; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { text-align: center; padding: 28px 0 8px; }
+  .icon { width: 84px; height: 84px; border-radius: 20px; background: linear-gradient(135deg,#e0f2fe,#ffffff);
+          display:flex; align-items:center; justify-content:center; font-size:44px; margin:0 auto 16px;
+          box-shadow: 0 8px 24px rgba(74,144,226,.18); }
+  h1 { font-size: 28px; margin: 8px 0 4px; letter-spacing: -.3px; }
+  .tag { color: var(--muted); margin: 0; }
+  .langbar { text-align:center; margin: 18px 0 26px; }
+  .langbar button {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 7px 16px; margin: 0 4px; font-size: 14px; cursor: pointer;
+  }
+  .langbar button[aria-pressed="true"] { background: var(--accent); color:#fff; border-color: var(--accent); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 22px; margin: 16px 0;
+          box-shadow: 0 4px 18px rgba(0,0,0,.04); }
+  h2 { font-size: 19px; margin: 0 0 12px; }
+  .q { font-weight: 600; margin: 16px 0 4px; }
+  .q:first-child { margin-top: 0; }
+  a { color: var(--accent); }
+  .contact a { font-weight: 600; font-size: 18px; }
+  ul { padding-left: 20px; }
+  footer { text-align:center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+  [data-lang] { display: none; }
+  [data-lang].active { display: block; }
+  .muted { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="icon">🧠</div>
+    <h1>Memory Exercises</h1>
+    <p class="tag" data-lang="en">Support &amp; Help</p>
+    <p class="tag active" data-lang="tr">Destek &amp; Yardım</p>
+  </header>
+
+  <div class="langbar">
+    <button data-set="en" aria-pressed="false">English</button>
+    <button data-set="tr" aria-pressed="true">Türkçe</button>
+  </div>
+
+  <!-- ENGLISH -->
+  <div data-lang="en">
+    <div class="card">
+      <p>Memory Exercises is a calm, friendly set of brain-training games — designed to keep the mind active, and especially welcoming for older adults and the people who care for them. It includes several memory games, a daily streak, light/dark themes, a gentle Caregiver Mode, and support for 13 languages.</p>
+    </div>
+
+    <div class="card contact">
+      <h2>Contact us</h2>
+      <p>Questions, feedback, or a problem? We're happy to help.</p>
+      <p><a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>
+      <p class="muted">We usually reply within a few days.</p>
+    </div>
+
+    <div class="card">
+      <h2>Frequently asked questions</h2>
+      <p class="q">How do I change the language?</p>
+      <p>Open <b>Settings</b> (gear icon) → <b>Language</b>, and pick from 13 languages.</p>
+      <p class="q">How do I switch between light and dark mode?</p>
+      <p>The app follows your device theme automatically. To override it, open <b>Settings → Appearance</b>.</p>
+      <p class="q">What is Caregiver Mode?</p>
+      <p>A gentler experience: slower pace, longer memorising times, smaller boards, and forgiving mistakes — a wrong tap simply restarts the round instead of ending the game. Turn it on in <b>Settings → Caregiver Mode</b>.</p>
+      <p class="q">Where can I see my progress?</p>
+      <p>Open <b>Settings → View Progress</b> to see sessions played and levels reached for each game. You can reset statistics from the same screen.</p>
+      <p class="q">Is my data private?</p>
+      <p>Yes. Everything is stored locally on your device. There are no accounts, no sign-in, and no personal data is collected or shared.</p>
+      <p class="q">Which languages are supported?</p>
+      <p>English, Türkçe, Deutsch, Français, Español, Italiano, Português, Nederlands, Русский, 日本語, 한국어, 简体中文, 繁體中文.</p>
+    </div>
+
+    <div class="card">
+      <h2>Note</h2>
+      <p class="muted">Memory Exercises is designed to keep the mind active and engaged. It is not a medical device, diagnosis, or treatment.</p>
+    </div>
+  </div>
+
+  <!-- TÜRKÇE -->
+  <div data-lang="tr" class="active">
+    <div class="card">
+      <p>Memory Exercises; zihni aktif tutmak için tasarlanmış, sakin ve dostça bir hafıza oyunları setidir — özellikle yaşlı bireyler ve onlara bakan kişiler için davetkârdır. Birden çok hafıza oyunu, günlük seri, açık/koyu tema, nazik bir Bakıcı Modu ve 13 dil desteği içerir.</p>
+    </div>
+
+    <div class="card contact">
+      <h2>Bize ulaşın</h2>
+      <p>Soru, geri bildirim veya bir sorun mu var? Yardımcı olmaktan memnuniyet duyarız.</p>
+      <p><a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></p>
+      <p class="muted">Genellikle birkaç gün içinde yanıtlıyoruz.</p>
+    </div>
+
+    <div class="card">
+      <h2>Sıkça sorulan sorular</h2>
+      <p class="q">Dili nasıl değiştiririm?</p>
+      <p><b>Ayarlar</b> (dişli simgesi) → <b>Dil</b> bölümünden 13 dil arasından seçebilirsiniz.</p>
+      <p class="q">Açık/koyu tema nasıl değişir?</p>
+      <p>Uygulama otomatik olarak cihazınızın temasını izler. Değiştirmek için <b>Ayarlar → Görünüm</b>'e girin.</p>
+      <p class="q">Bakıcı Modu nedir?</p>
+      <p>Daha nazik bir deneyim: yavaş tempo, daha uzun hatırlama süresi, daha küçük tahtalar ve hoşgörülü hatalar — yanlış dokunuş oyunu bitirmez, seviyeyi yeniden başlatır. <b>Ayarlar → Bakıcı Modu</b>'ndan açabilirsiniz.</p>
+      <p class="q">İlerlememi nereden görürüm?</p>
+      <p><b>Ayarlar → İlerlemeyi Gör</b>'den her oyun için oynanan oturumları ve ulaşılan seviyeleri görebilirsiniz. İstatistikleri aynı ekrandan sıfırlayabilirsiniz.</p>
+      <p class="q">Verilerim gizli mi?</p>
+      <p>Evet. Her şey cihazınızda yerel olarak saklanır. Hesap yok, giriş yok; hiçbir kişisel veri toplanmaz veya paylaşılmaz.</p>
+      <p class="q">Hangi diller destekleniyor?</p>
+      <p>Türkçe, English, Deutsch, Français, Español, Italiano, Português, Nederlands, Русский, 日本語, 한국어, 简体中文, 繁體中文.</p>
+    </div>
+
+    <div class="card">
+      <h2>Not</h2>
+      <p class="muted">Memory Exercises zihni aktif ve meşgul tutmak için tasarlanmıştır. Bir tıbbi cihaz, teşhis veya tedavi değildir.</p>
+    </div>
+  </div>
+
+  <footer>© 2026 Memory Exercises · <a href="mailto:ftorun@gmail.com">ftorun@gmail.com</a></footer>
+</div>
+
+<script>
+  var buttons = document.querySelectorAll('.langbar button');
+  function setLang(l) {
+    document.querySelectorAll('[data-lang]').forEach(function(el){
+      el.classList.toggle('active', el.getAttribute('data-lang') === l);
+    });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-set') === l); });
+    document.documentElement.lang = l;
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-set')); }); });
+  // Default to Turkish unless the browser clearly prefers English
+  var pref = (navigator.language || 'tr').slice(0,2).toLowerCase();
+  setLang(pref === 'en' ? 'en' : 'tr');
+</script>
+</body>
+</html>
